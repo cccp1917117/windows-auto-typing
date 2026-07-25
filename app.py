@@ -372,6 +372,11 @@ def main() -> None:
         ttk.Style(root).theme_use("vista")
     except tk.TclError:
         pass
+    if "--check" in sys.argv:
+        root.update()
+        root.destroy()
+        print("Startup check passed.")
+        return
     TypingApp(root)
     root.mainloop()
 

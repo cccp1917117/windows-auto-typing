@@ -1,21 +1,23 @@
 @echo off
-chcp 65001 >nul
-set "APP_DIR=%~dp0"
-set "PYTHON_EXE=C:\Users\Owner\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+setlocal
+set "PYTHON_EXE=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
 
-if not exist "%PYTHON_EXE%" (
-    echo 未找到 Python：
-    echo %PYTHON_EXE%
-    echo.
-    echo 请安装 Python 3，或修改此文件中的 PYTHON_EXE 路径。
-    pause
-    exit /b 1
-)
+if not exist "%PYTHON_EXE%" goto python_missing
 
-"%PYTHON_EXE%" "%APP_DIR%app.py"
+"%PYTHON_EXE%" "%~dp0app.py" %*
+if errorlevel 1 goto app_failed
+exit /b 0
 
-if errorlevel 1 (
-    echo.
-    echo 程序异常退出。
-    pause
-)
+:python_missing
+echo Python runtime was not found:
+echo %PYTHON_EXE%
+echo.
+echo Install Python 3 or edit PYTHON_EXE in this file.
+pause
+exit /b 1
+
+:app_failed
+echo.
+echo The application exited with an error.
+pause
+exit /b 1
